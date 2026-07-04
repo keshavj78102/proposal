@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For [HER_NAME] — With All My Heart</title>
+<meta name="description" content="A private, handcrafted proposal for [HER_NAME] from [YOUR_NAME].">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+<!-- Google Fonts: Cormorant Garamond (display serif) + Manrope (body sans-serif) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- AOS (Animate On Scroll) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN — shown before any content, hides once JS
+     signals the page (fonts + first paint) is ready
+============================================================= -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loading-content">
+    <div class="loading-ring"></div>
+    <p class="loading-text">Preparing Something Special<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+</div>
+
+<!-- ============================================================
+     GLOBAL BACKGROUND CANVASES
+     - #star-canvas: ambient starfield + occasional shooting stars
+     - #particle-canvas: soft floating glowing particles
+     Both sit fixed behind all content, decorative only.
+============================================================= -->
+<canvas id="star-canvas" aria-hidden="true"></canvas>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+<!-- Mouse-follow soft glow -->
+<div id="mouse-glow" aria-hidden="true"></div>
+
+<!-- ============================================================
+     FLOATING MUSIC CONTROL
+     Hidden until the experience begins (music must not autoplay)
+============================================================= -->
+<button id="music-toggle" class="music-toggle is-hidden" aria-label="Play or pause background music" aria-pressed="false">
+  <img src="assets/icons/music-note.svg" alt="" class="music-icon">
+  <span class="music-bars"><i></i><i></i><i></i></span>
+</button>
+<audio id="bg-music" loop preload="none">
+  <source src="assets/music/khushboo.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Progress rail showing scroll position through the story -->
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+  ============================================================= -->
+  <section id="hero" class="section hero">
+    <div class="hero-inner">
+      <p class="eyebrow" data-aos="fade-up">A LETTER, WRITTEN SLOWLY</p>
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="120">
+        For Someone<br><span class="gold-text">Very Special</span>
+      </h1>
+      <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="240">
+        I made something with all my heart.
+      </p>
+      <button id="begin-btn" class="btn btn-glow" data-aos="fade-up" data-aos-delay="360">
+        <span>Begin</span>
+      </button>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — THINGS I LOVE ABOUT YOU (flip cards)
+  ============================================================= -->
+  <section id="love" class="section love-section">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">A SHORT, INCOMPLETE LIST</p>
+      <h2>Things I Love About You</h2>
+      <p class="section-sub">Tap a card to open it.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/smile.svg" alt="" class="card-icon">
+            <h3>Your Smile</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>It's the first thing that made me stop and pay attention — and it still is.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/kindness.svg" alt="" class="card-icon">
+            <h3>Your Kindness</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>The way you care for people who can't do anything for you in return. That's rare.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/eyes.svg" alt="" class="card-icon">
+            <h3>Your Eyes</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>I could describe them for hours and still leave out the part that matters most.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/laugh.svg" alt="" class="card-icon">
+            <h3>Your Laugh</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>Loud, unfiltered, completely you. It's my favorite sound in any room.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/heart.svg" alt="" class="card-icon">
+            <h3>Your Heart</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>Soft where it counts, strong where it needs to be. I trust it completely.</p>
+          </div>
+        </div>
+      </button>
+
+      <button class="flip-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assets/icons/infinity.svg" alt="" class="card-icon">
+            <h3>Everything About You</h3>
+          </div>
+          <div class="flip-card-back">
+            <p>Some things don't break down into a list. This is one of them.</p>
+          </div>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — PHOTO GALLERY (masonry + lightbox)
+  ============================================================= -->
+  <section id="gallery" class="section gallery-section">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">MOMENTS, KEPT SAFE</p>
+      <h2>A Few of My Favorites</h2>
+      <p class="section-sub">click any photo to view it larger.</p>
+    </div>
+
+    <div class="masonry-grid">
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="0">
+        <img src="assets/images/photo-1.jpg" alt="[PHOTO_1] — replace with your own photo" loading="lazy">
+        <figcaption>"Your smile is my favorite place to find happiness. ❤️"</figcaption>
+      </figure>
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="60">
+        <img src="assets/images/photo-2.jpg" alt="[PHOTO_2] — replace with your own photo" loading="lazy">
+        <figcaption>"Even in black and white, you color my world. 🤍"</figcaption>
+      </figure>
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="120">
+        <img src="assets/images/photo-3.jpg" alt="[PHOTO_3] — replace with your own photo" loading="lazy">
+        <figcaption>"The happiest moments of my life begin with your smile. 🌿❤️"</figcaption>
+      </figure>
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="180">
+        <img src="assets/images/photo-4.jpg" alt="[PHOTO_4] — replace with your own photo" loading="lazy">
+        <figcaption>"Beautiful without trying, perfect without pretending. ✨"</figcaption>
+      </figure>
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="240">
+        <img src="assets/images/photo-5.jpeg" alt="[PHOTO_5] — replace with your own photo" loading="lazy">
+        <figcaption>"You don't just light up the room—you become the sunshine in it. 🌼"</figcaption>
+      </figure>
+      <figure class="masonry-item" data-aos="fade-up" data-aos-delay="300">
+        <img src="assets/images/photo-6.jpeg" alt="[PHOTO_6] — replace with your own photo" loading="lazy">
+        <figcaption>"If I had to choose my favorite person every day, I'd still choose you. 💖"</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Lightbox overlay for gallery -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close image">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- ============================================================
+       SECTION 4 — OUR FUTURE
+  ============================================================= -->
+  <section id="future" class="section future-section">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">WHAT I'M LOOKING FORWARD TO</p>
+      <h2>Our Future</h2>
+      <p class="section-sub">Not what we've done — what I still want to do, with you.</p>
+    </div>
+
+    <div class="future-grid">
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="0">
+        <span class="future-index">01</span>
+        <h3>Traveling Together</h3>
+        <p>New cities, wrong turns, and the maps we'll ruin trying to find our way back.</p>
+      </div>
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="80">
+        <span class="future-index">02</span>
+        <h3>Building Our Home</h3>
+        <p>A place that's ours — messy, warm, and exactly like the two of us.</p>
+      </div>
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="160">
+        <span class="future-index">03</span>
+        <h3>Watching Sunsets</h3>
+        <p>From different places, but always with the same hand to hold.</p>
+      </div>
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="240">
+        <span class="future-index">04</span>
+        <h3>Morning Coffee</h3>
+        <p>Slow mornings, quiet kitchens, and however many years of "good morning."</p>
+      </div>
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="320">
+        <span class="future-index">05</span>
+        <h3>Celebrating Every Birthday</h3>
+        <p>Every candle, every year, me right there next to you.</p>
+      </div>
+      <div class="future-card" data-aos="zoom-in" data-aos-delay="400">
+        <span class="future-index">06</span>
+        <h3>Growing Old Together</h3>
+        <p>Grey hair, old stories, still choosing each other. That's the whole plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 — LOVE LETTER (typewriter)
+  ============================================================= -->
+  <section id="letter" class="section letter-section">
+    <div class="letter-card" data-aos="fade-up">
+      <p class="eyebrow">A LETTER FOR YOU</p>
+      <div class="letter-body">
+        <p id="typewriter-text"></p>
+      </div>
+      <div class="letter-signoff" id="letter-signoff">
+        <p>With Love,</p>
+        <p class="signature">[YOUR_NAME]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 — RELATIONSHIP TIMER
+  ============================================================= -->
+  <section id="timer" class="section timer-section">
+    <div class="section-heading" data-aos="fade-up">
+      <p class="eyebrow">EVERY SECOND HAS COUNTED</p>
+      <h2>We've Been Creating Beautiful<br>Memories For</h2>
+    </div>
+
+    <div class="timer-grid" data-aos="fade-up" data-aos-delay="120">
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-years">00</span>
+        <span class="timer-label">Years</span>
+      </div>
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-months">00</span>
+        <span class="timer-label">Months</span>
+      </div>
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-days">00</span>
+        <span class="timer-label">Days</span>
+      </div>
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-hours">00</span>
+        <span class="timer-label">Hours</span>
+      </div>
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-minutes">00</span>
+        <span class="timer-label">Minutes</span>
+      </div>
+      <div class="timer-unit">
+        <span class="timer-value" id="timer-seconds">00</span>
+        <span class="timer-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7 — PROPOSAL
+  ============================================================= -->
+  <section id="proposal" class="section proposal-section">
+    <div class="proposal-inner">
+
+      <div class="ring-wrapper" data-aos="zoom-in">
+        <div class="ring-glow"></div>
+        <img src="assets/icons/ring.svg" alt="An engagement ring" class="ring-image">
+      </div>
+
+      <h2 class="proposal-question" id="proposal-question">Will You Be Mine Forever?</h2>
+
+      <button id="yes-btn" class="btn btn-yes">
+        <span>YES ❤️</span>
+      </button>
+
+      <div class="proposal-aftermath" id="proposal-aftermath" aria-live="polite">
+        <p class="thank-you-text" id="thank-you-text"></p>
+        <p class="love-you-text" id="love-you-text"></p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Confetti hearts float layer (JS populates) -->
+<div id="floating-hearts" aria-hidden="true"></div>
+
+<!-- ============================================================
+     THIRD-PARTY LIBRARIES (CDN)
+============================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
